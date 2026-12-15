@@ -1,0 +1,4 @@
+# Paste X posts here, one per block. Lines starting with # are ignored.
+Our new paper is out! arXiv:2612.00002 (code at github.com/example-lab/coming-soon-planner)
+
+Just a thought with no links, which the radar skips.

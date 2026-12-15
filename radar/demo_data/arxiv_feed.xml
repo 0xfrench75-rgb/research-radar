@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <title>Sample arXiv feed (made-up demo data)</title>
+  <entry>
+    <id>http://arxiv.org/abs/2612.00001v1</id>
+    <updated>2026-12-12T17:00:00Z</updated>
+    <published>2026-12-12T17:00:00Z</published>
+    <title>Tiny World Models: Planning for Robot Arms on One GPU</title>
+    <summary>We train a 15M-parameter latent world model in a few hours on a single GPU and use it to plan
+      pick-and-place tasks. Code: https://github.com/example-lab/tiny-world-model.</summary>
+    <author><name>Ada Researcher</name></author>
+    <author><name>Ben Example</name></author>
+    <arxiv:comment>12 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.00002v2</id>
+    <updated>2026-12-14T09:00:00Z</updated>
+    <published>2026-12-11T09:00:00Z</published>
+    <title>Hierarchical Planners Beat Foundation Policies on Warehouse Tasks</title>
+    <summary>We report a 30 percent gain over large pretrained policies on three warehouse benchmarks.</summary>
+    <author><name>Ada Researcher</name></author>
+    <arxiv:primary_category term="cs.RO"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.09999v1</id>
+    <updated>2026-11-01T09:00:00Z</updated>
+    <published>2026-11-01T09:00:00Z</published>
+    <title>An Older Paper Outside the Lookback Window</title>
+    <summary>Should be filtered out by date.</summary>
+    <author><name>Ada Researcher</name></author>
+    <arxiv:primary_category term="cs.LG"/>
+  </entry>
+</feed>

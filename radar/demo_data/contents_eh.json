@@ -1,0 +1,11 @@
+[
+  {
+    "name": "README.md"
+  },
+  {
+    "name": "pyproject.toml"
+  },
+  {
+    "name": "scripts"
+  }
+]

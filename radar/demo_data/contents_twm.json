@@ -1,0 +1,23 @@
+[
+  {
+    "name": "README.md"
+  },
+  {
+    "name": "LICENSE"
+  },
+  {
+    "name": "requirements.txt"
+  },
+  {
+    "name": "train.py"
+  },
+  {
+    "name": "eval.py"
+  },
+  {
+    "name": "configs"
+  },
+  {
+    "name": "src"
+  }
+]

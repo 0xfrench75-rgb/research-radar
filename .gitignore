@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+/watchlist.toml
+/x_inbox.txt
+/digests/
+*.db

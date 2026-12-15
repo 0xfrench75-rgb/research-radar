@@ -1,0 +1,13 @@
+{
+  "full_name": "example-lab/eval-harness",
+  "html_url": "https://github.com/example-lab/eval-harness",
+  "description": "Shared evaluation scripts",
+  "stargazers_count": 9,
+  "license": {
+    "spdx_id": "Apache-2.0"
+  },
+  "archived": false,
+  "pushed_at": "2026-12-14T03:10:00Z",
+  "created_at": "2026-12-14T03:00:00Z",
+  "language": "Python"
+}

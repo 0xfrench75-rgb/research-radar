@@ -1,0 +1,27 @@
+# Research radar watchlist. Copy to watchlist.toml (python -m radar init) and edit.
+
+[settings]
+lookback_days = 7      # how far back each run looks
+max_results = 25       # arXiv results per query
+max_checks = 10        # repos to check per run (each check is ~4 GitHub calls)
+search_code = true     # search GitHub for papers that don't link their code
+
+[arxiv]
+# People: arXiv author search. Full names work; add variants if results look thin.
+authors = []
+# Topics: phrase search across title and abstract.
+queries = ["world model robot planning"]
+# Categories: everything new in a category (can be busy).
+categories = []
+
+[github]
+# Accounts (people or labs) whose new repos you want to hear about.
+users = []
+# Repos whose releases you want to hear about, as owner/name.
+repos = []
+
+[x]
+# X's API needs a paid plan, so handles are not fetched yet.
+handles = []
+# Paste posts into this file, blank line between posts. Links in them become leads.
+inbox = "x_inbox.txt"

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research radar: know when the code ships</title>
+<style>
+  :root { --ink:#16181d; --muted:#5b6170; --line:#e4e6eb; --bg:#fbfbfc; --accent:#2f5bea; --good:#1f8a4c; --bad:#b4372f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 880px; margin: 0 auto; padding: 56px 24px 80px; }
+  .tag { display:inline-block; font-size:13px; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:2px 10px; }
+  h1 { font-size: 44px; line-height:1.1; margin: 16px 0 12px; letter-spacing:-0.02em; }
+  h2 { font-size: 24px; margin: 56px 0 16px; }
+  .lede { font-size: 20px; color: var(--muted); max-width: 640px; }
+  .cta { display:inline-block; margin-top:24px; background:var(--accent); color:#fff; text-decoration:none; padding:12px 20px; border-radius:8px; font-weight:600; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .digest { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px 24px; font-size:15px; }
+  .digest .title { font-weight:600; }
+  .digest .meta { color:var(--muted); font-size:14px; }
+  .pill { display:inline-block; font-size:13px; font-weight:600; border-radius:6px; padding:1px 8px; margin:6px 0; }
+  .pill.good { background:#e6f4ec; color:var(--good); }
+  .pill.bad { background:#f8e7e5; color:var(--bad); }
+  .digest ul { margin:4px 0 14px; padding-left:20px; color:var(--muted); }
+  .note { color:var(--muted); font-size:14px; }
+  footer { margin-top:64px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); padding-top:20px; }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">Prototype</span>
+  <h1>Know when the code ships,<br>and whether it's real.</h1>
+  <p class="lede">Research radar follows the researchers, labs and repos you care about across arXiv, GitHub and X. You get one digest when code lands, with a quick read on whether it actually runs.</p>
+  <a class="cta" href="#access">Request early access</a>
+
+  <h2>How it works</h2>
+  <div class="grid">
+    <div class="card"><h3>1. List who you follow</h3><p>People, labs, topics and repos. Takes two minutes.</p></div>
+    <div class="card"><h3>2. We watch three places</h3><p>New arXiv papers, new GitHub repos and releases, and posts you flag on X.</p></div>
+    <div class="card"><h3>3. You get what's new</h3><p>Code releases first, papers still waiting on code next. Nothing you've already seen.</p></div>
+    <div class="card"><h3>4. With a read on each</h3><p>Real code, install steps, weights, run commands, or a "coming soon" placeholder.</p></div>
+  </div>
+
+  <h2>What a digest looks like</h2>
+  <div class="digest">
+    <div class="title">Tiny World Models: Planning for Robot Arms on One GPU</div>
+    <div class="meta">arXiv 2612.00001 · Ada Researcher, Ben Example · Dec 12</div>
+    <span class="pill good">Looks runnable · 10/10</span>
+    <ul><li>Source code, requirements.txt and run commands</li><li>Pretrained weights released</li><li>MIT license</li></ul>
+    <div class="title">Hierarchical Planners Beat Foundation Policies on Warehouse Tasks</div>
+    <div class="meta">arXiv 2612.00002 · Ada Researcher · Dec 11</div>
+    <span class="pill bad">Placeholder, no runnable code yet</span>
+    <ul><li>README says code is coming later</li><li>We'll tell you when it lands</li></ul>
+    <p class="note">Sample with made-up papers.</p>
+  </div>
+
+  <h2>Built for</h2>
+  <div class="grid">
+    <div class="card"><h3>AI engineers</h3><p>Know the day a method you need becomes usable.</p></div>
+    <div class="card"><h3>Investors</h3><p>Track the labs and founders you're looking at, and see whether their releases hold up.</p></div>
+    <div class="card"><h3>Research teams</h3><p>Keep up with competing labs without a daily trawl.</p></div>
+  </div>
+
+  <h2 id="access">Early access</h2>
+  <p>Research radar is in private testing. Contact details go here before this page is published.</p>
+
+  <footer>The read is a quick check of what's in the repo, not a reproduction of a paper's results. Coming next: running the code and checking the headline numbers.</footer>
+</main>
+</body>
+</html>

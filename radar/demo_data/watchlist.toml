@@ -1,0 +1,13 @@
+# Demo watchlist used by `python -m radar demo`. All names are made up.
+[settings]
+lookback_days = 7
+
+[arxiv]
+authors = ["Ada Researcher"]
+
+[github]
+users = ["example-lab"]
+repos = ["example-lab/tiny-world-model"]
+
+[x]
+inbox = "x_inbox.txt"
