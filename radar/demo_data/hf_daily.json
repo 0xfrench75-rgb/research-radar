@@ -1,0 +1,60 @@
+[
+  {
+    "paper": {
+      "id": "2612.00001",
+      "title": "Tiny World Models: Planning for Robot Arms on One GPU",
+      "summary": "15M-parameter latent world model.",
+      "publishedAt": "2026-12-12T17:00:00.000Z",
+      "upvotes": 64,
+      "authors": [
+        {
+          "name": "Ada Researcher"
+        },
+        {
+          "name": "Ben Example"
+        }
+      ],
+      "githubRepo": "https://github.com/example-lab/tiny-world-model",
+      "githubStars": 412,
+      "discussionId": "a"
+    },
+    "title": "Tiny World Models: Planning for Robot Arms on One GPU",
+    "numComments": 3
+  },
+  {
+    "paper": {
+      "id": "2612.00004",
+      "title": "World Models Meet Warehouse Scheduling",
+      "summary": "A world model that plans pallet moves.",
+      "publishedAt": "2026-12-14T07:00:00.000Z",
+      "upvotes": 23,
+      "authors": [
+        {
+          "name": "Fay Madeup"
+        }
+      ],
+      "githubRepo": null,
+      "githubStars": null,
+      "discussionId": "b"
+    },
+    "title": "World Models Meet Warehouse Scheduling",
+    "numComments": 0
+  },
+  {
+    "paper": {
+      "id": "2612.00005",
+      "title": "A Paper Too Few People Upvoted",
+      "summary": "world model, but only 2 upvotes.",
+      "publishedAt": "2026-12-14T07:00:00.000Z",
+      "upvotes": 2,
+      "authors": [
+        {
+          "name": "Gus Unknown"
+        }
+      ],
+      "discussionId": "c"
+    },
+    "title": "A Paper Too Few People Upvoted",
+    "numComments": 0
+  }
+]

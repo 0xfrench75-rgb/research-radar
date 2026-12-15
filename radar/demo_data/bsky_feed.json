@@ -1,0 +1,53 @@
+{
+  "feed": [
+    {
+      "post": {
+        "uri": "at://did:plc:demo/app.bsky.feed.post/1",
+        "author": {
+          "handle": "ada.example.social"
+        },
+        "indexedAt": "2026-12-14T10:00:00.000Z",
+        "record": {
+          "text": "Our eval scripts are public now, and the sparse policy paper is arXiv:2612.00003",
+          "createdAt": "2026-12-14T10:00:00.000Z",
+          "facets": [
+            {
+              "features": [
+                {
+                  "$type": "app.bsky.richtext.facet#link",
+                  "uri": "https://github.com/example-lab/eval-harness"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:demo/app.bsky.feed.post/2",
+        "author": {
+          "handle": "ada.example.social"
+        },
+        "indexedAt": "2026-12-14T11:00:00.000Z",
+        "record": {
+          "text": "Coffee first.",
+          "createdAt": "2026-12-14T11:00:00.000Z"
+        }
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:demo/app.bsky.feed.post/3",
+        "author": {
+          "handle": "ada.example.social"
+        },
+        "indexedAt": "2026-11-01T11:00:00.000Z",
+        "record": {
+          "text": "Old post github.com/example-lab/old-thing",
+          "createdAt": "2026-11-01T11:00:00.000Z"
+        }
+      }
+    }
+  ]
+}

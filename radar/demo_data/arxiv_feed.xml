@@ -23,6 +23,18 @@
     <arxiv:primary_category term="cs.RO"/>
   </entry>
   <entry>
+    <id>http://arxiv.org/abs/2612.00003v1</id>
+    <updated>2026-12-13T08:00:00Z</updated>
+    <published>2026-12-13T08:00:00Z</published>
+    <title>Sparse Diffusion Policies for Low-Cost Arms</title>
+    <summary>We show that a sparse diffusion policy matches dense baselines on five manipulation tasks at a third of the compute.</summary>
+    <author><name>Ada Researcher</name></author>
+    <author><name>Chen Sample</name></author>
+    <author><name>Dana Placeholder</name></author>
+    <author><name>Eli Fictional</name></author>
+    <arxiv:primary_category term="cs.RO"/>
+  </entry>
+  <entry>
     <id>http://arxiv.org/abs/2611.09999v1</id>
     <updated>2026-11-01T09:00:00Z</updated>
     <published>2026-11-01T09:00:00Z</published>

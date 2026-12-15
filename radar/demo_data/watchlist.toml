@@ -9,5 +9,12 @@ authors = ["Ada Researcher"]
 users = ["example-lab"]
 repos = ["example-lab/tiny-world-model"]
 
+[huggingface]
+daily_keywords = ["world model"]
+daily_min_upvotes = 10
+
+[bluesky]
+handles = ["ada.example.social"]
+
 [x]
 inbox = "x_inbox.txt"

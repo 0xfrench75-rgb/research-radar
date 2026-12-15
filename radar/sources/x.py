@@ -1,6 +1,7 @@
 """X (Twitter) source.
 
-X's API needs a paid plan, so the prototype does not call it. Instead, paste
+X's API charges for every post read (pay per use, about half a cent a post as
+of December 2026), so the prototype does not call it. Instead, paste
 posts you care about into an inbox file (one post or URL per line, or blocks
 separated by blank lines). The radar pulls GitHub and arXiv links out of them
 and treats each as a lead.
@@ -9,6 +10,7 @@ and treats each as a lead.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 
 from radar import links
@@ -19,6 +21,9 @@ class Lead:
     text: str
     repos: list[str]
     arxiv_ids: list[str]
+    url: str = ""
+    when: datetime | None = None
+    source: str = "X inbox"
 
 
 def read_inbox(path: str | None) -> list[Lead]:
@@ -37,5 +42,6 @@ def read_inbox(path: str | None) -> list[Lead]:
 
 def fetch_handles(handles: list[str], warnings: list | None = None) -> list[Lead]:
     if handles and warnings is not None:
-        warnings.append("X handles are listed but not fetched: X's API needs a paid plan. Use the [x] inbox file instead.")
+        warnings.append("X handles are listed but not fetched: X charges per post read. "
+                        "Use [bluesky] handles or the [x] inbox file instead.")
     return []

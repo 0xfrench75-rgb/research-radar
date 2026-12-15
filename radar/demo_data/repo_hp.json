@@ -1,0 +1,13 @@
+{
+  "full_name": "ada-lab/hier-planner",
+  "html_url": "https://github.com/ada-lab/hier-planner",
+  "description": "Hierarchical planner",
+  "stargazers_count": 31,
+  "license": {
+    "spdx_id": "MIT"
+  },
+  "archived": false,
+  "pushed_at": "2026-12-28T09:00:00Z",
+  "created_at": "2026-12-27T09:00:00Z",
+  "language": "Python"
+}

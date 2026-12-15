@@ -46,7 +46,16 @@ class Assessment:
         return f"{self.verdict} ({self.score}/10)"
 
 
-def assess(snap: RepoSnapshot, now: datetime | None = None) -> Assessment:
+def _cites(readme: str, arxiv_id: str, title: str) -> bool:
+    text = " ".join(readme.lower().split())
+    short_title = " ".join(title.lower().split())[:40]
+    return arxiv_id in text or (len(short_title) >= 20 and short_title in text)
+
+
+def assess(snap: RepoSnapshot, now: datetime | None = None, arxiv_id: str | None = None, title: str = "",
+           linked_models: int = 0) -> Assessment:
+    """Score a repo. Pass the paper's arXiv id and title to check the repo is about that paper,
+    and the number of Hugging Face models that cite the paper as a sign weights were released."""
     now = now or datetime.now(timezone.utc)
     if snap.missing:
         return Assessment(snap.repo, snap.url, 0, "Link is dead or the repo is private",
@@ -77,6 +86,10 @@ def assess(snap: RepoSnapshot, now: datetime | None = None) -> Assessment:
     if WEIGHTS.search(readme):
         score += 1
         signals.append(Signal("Mentions released weights or checkpoints", True))
+    elif linked_models:
+        score += 1
+    if linked_models:
+        signals.append(Signal(f"{linked_models} Hugging Face model(s) cite this paper", True))
     if EVAL.search(readme):
         score += 1
         signals.append(Signal("README covers evaluation or results", True))
@@ -87,6 +100,14 @@ def assess(snap: RepoSnapshot, now: datetime | None = None) -> Assessment:
         signals.append(Signal("No license", None))
     if placeholder:
         signals.append(Signal("README says code is coming later", False))
+    if arxiv_id:
+        if _cites(readme, arxiv_id, title):
+            score += 1
+            signals.append(Signal("README cites this paper", True))
+        else:
+            signals.append(Signal("README doesn't mention this paper", False))
+    if snap.stars:
+        signals.append(Signal(f"{snap.stars:,} stars", None))
     if snap.archived:
         score -= 2
         signals.append(Signal("Repo is archived", False))

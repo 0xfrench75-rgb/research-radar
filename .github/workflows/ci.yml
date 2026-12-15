@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests (offline, sample data)
+        run: python -m unittest -v
+      - name: Demo digest
+        run: python -m radar demo
+      - name: Install and run the command
+        run: |
+          python -m pip install .
+          cd /tmp && research-radar demo --format json > /dev/null
