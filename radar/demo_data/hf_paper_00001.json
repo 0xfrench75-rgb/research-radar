@@ -1,0 +1,15 @@
+{
+  "id": "2612.00001",
+  "title": "Tiny World Models: Planning for Robot Arms on One GPU",
+  "publishedAt": "2026-12-12T00:00:00.000Z",
+  "upvotes": 12,
+  "projectPage": "https://example-lab.github.io/tiny-world-model/",
+  "githubRepo": "https://github.com/example-lab/tiny-world-model",
+  "githubStars": 412,
+  "linkedModels": [{"id": "example-lab/tiny-world-model"}],
+  "numTotalModels": 1,
+  "linkedDatasets": [],
+  "numTotalDatasets": 0,
+  "linkedSpaces": [],
+  "numTotalSpaces": 0
+}

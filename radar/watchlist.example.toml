@@ -4,7 +4,8 @@
 lookback_days = 7      # how far back each run looks
 max_results = 25       # arXiv results per query
 max_checks = 10        # repos to check per run (each check is ~4 GitHub calls)
-search_code = true     # search GitHub for papers that don't link their code
+hf_papers = true       # ask Hugging Face Papers for a paper's code and weights (free, no key)
+search_code = true     # last resort: search GitHub for papers that don't link their code
 
 [arxiv]
 # People: arXiv author search. Full names work; add variants if results look thin.

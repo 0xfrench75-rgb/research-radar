@@ -35,7 +35,9 @@ def read_inbox(path: str | None) -> list[Lead]:
     return leads
 
 
-def fetch_handles(handles: list[str], warnings: list | None = None) -> list[Lead]:
+def fetch_handles(handles: list[str], warnings: list[str] | None = None) -> list[Lead]:
     if handles and warnings is not None:
-        warnings.append("X handles are listed but not fetched: X's API needs a paid plan. Use the [x] inbox file instead.")
+        warnings.append(
+            "X handles are listed but not fetched: X's API needs a paid plan. Use the [x] inbox file instead."
+        )
     return []

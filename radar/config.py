@@ -20,9 +20,10 @@ class Watchlist:
     max_results: int = 25
     max_checks: int = 10
     search_code: bool = True
+    hf_papers: bool = True
 
     @classmethod
-    def load(cls, path: str | Path) -> "Watchlist":
+    def load(cls, path: str | Path) -> Watchlist:
         path = Path(path)
         with path.open("rb") as fh:
             data = tomllib.load(fh)
@@ -45,4 +46,5 @@ class Watchlist:
             max_results=int(settings.get("max_results", 25)),
             max_checks=int(settings.get("max_checks", 10)),
             search_code=bool(settings.get("search_code", True)),
+            hf_papers=bool(settings.get("hf_papers", True)),
         )

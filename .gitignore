@@ -5,3 +5,7 @@ __pycache__/
 /x_inbox.txt
 /digests/
 *.db
+.pytest_cache/
+.ruff_cache/
+build/
+*.egg-info/

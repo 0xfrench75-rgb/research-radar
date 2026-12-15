@@ -6,19 +6,19 @@ import argparse
 import os
 import shutil
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from radar import digest, links
 from radar.claimcheck import assess
 from radar.config import Watchlist
 from radar.http import HttpClient
-from radar.pipeline import Alert, RunResult, check_repos, run
+from radar.pipeline import Alert, RunResult, check_repos, find_code, run
 from radar.sources import arxiv
 from radar.sources.github import GitHub
 from radar.store import Store
 
-ROOT = Path(__file__).resolve().parent.parent
+EXAMPLE_WATCHLIST = Path(__file__).resolve().parent / "watchlist.example.toml"
 DEFAULT_DB = "~/.research-radar/state.db"
 
 
@@ -33,7 +33,7 @@ def _write_digest(result: RunResult, out_dir: str | None) -> str:
     return text
 
 
-def cmd_run(args) -> int:
+def cmd_run(args: argparse.Namespace) -> int:
     watchlist = Watchlist.load(args.watchlist)
     client = HttpClient()
     store = None if args.dry_run else Store(args.db)
@@ -50,12 +50,13 @@ def cmd_run(args) -> int:
     return 0
 
 
-def cmd_check(args) -> int:
+def cmd_check(args: argparse.Namespace) -> int:
     client = HttpClient()
     kind, value = links.parse_target(args.target)
     if kind == "repo":
         result = assess(GitHub(client).snapshot(value))
         print(f"{result.repo}: {result.headline}")
+        print(f"  {result.checklist_summary}")
         for sig in result.signals:
             print(f"  {'+' if sig.good else '-' if sig.good is False else '·'} {sig.label}")
         return 0
@@ -63,53 +64,68 @@ def cmd_check(args) -> int:
     if not paper:
         print(f"arXiv {value} not found")
         return 1
-    repos = links.github_repos(paper.text)
-    by_search = False
-    if not repos:
-        repos = GitHub(client).search_code_for_paper(paper.arxiv_id)
-        by_search = bool(repos)
-    alert = Alert(key="check", section="code" if repos else "nocode", title=paper.title, url=paper.abs_url,
-                  when=paper.published, paper=paper, repos=repos, found_by_search=by_search)
-    now = datetime.now(timezone.utc)
-    check_repos(client, [alert], max_checks=3, now=now)
-    print(digest.render(RunResult(since=paper.published, now=now, alerts=[alert], warnings=[])))
+    warnings: list[str] = []
+    repos, source, hf = find_code(client, paper, warnings=warnings)
+    alert = Alert(
+        key="check",
+        section="code" if repos else "nocode",
+        title=paper.title,
+        url=paper.abs_url,
+        when=paper.published,
+        paper=paper,
+        repos=repos,
+        code_source=source,
+        hf=hf,
+    )
+    now = datetime.now(UTC)
+    check_repos(client, [alert], max_checks=3, now=now, warnings=warnings)
+    result = RunResult(since=paper.published, now=now, alerts=[alert], warnings=warnings)
+    print(digest.render(result))
     return 0
 
 
-def cmd_demo(args) -> int:
+def cmd_demo(args: argparse.Namespace) -> int:
     """Runs the whole pipeline on made-up sample data, no network needed."""
     from radar.fixtures import DATA, FixtureClient
 
     watchlist = Watchlist.load(DATA / "watchlist.toml")
-    now = datetime(2026, 12, 15, 12, 0, tzinfo=timezone.utc)
+    now = datetime(2026, 12, 15, 12, 0, tzinfo=UTC)
     result = run(FixtureClient(), watchlist, now=now, pause=0)
     print(_write_digest(result, args.out))
     return 0
 
 
-def cmd_init(args) -> int:
+def cmd_init(args: argparse.Namespace) -> int:
     dest = Path(args.path)
     if dest.exists():
         print(f"{dest} already exists; not overwriting.")
         return 1
-    shutil.copy(ROOT / "watchlist.example.toml", dest)
+    shutil.copy(EXAMPLE_WATCHLIST, dest)
     print(f"Wrote {dest}. Edit it, then run: python -m radar run --watchlist {dest}")
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="radar", description="Follow researchers, labs and repos; get told when code ships.")
+    parser = argparse.ArgumentParser(
+        prog="radar", description="Follow researchers, labs and repos; get told when code ships."
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p = sub.add_parser("run", help="Check everything on your watchlist and print a digest of what's new")
+    p = sub.add_parser(
+        "run", help="Check everything on your watchlist and print a digest of what's new"
+    )
     p.add_argument("--watchlist", default="watchlist.toml")
     p.add_argument("--db", default=DEFAULT_DB, help="Where to remember what you've already seen")
     p.add_argument("--out", default="digests", help="Folder for dated digest files ('' to skip)")
     p.add_argument("--all", action="store_true", help="Show items even if seen before")
-    p.add_argument("--dry-run", action="store_true", help="Don't remember items or post to the webhook")
+    p.add_argument(
+        "--dry-run", action="store_true", help="Don't remember items or post to the webhook"
+    )
     p.set_defaults(func=cmd_run)
 
-    p = sub.add_parser("check", help="Quick read on one repo (owner/name or URL) or one arXiv paper (id)")
+    p = sub.add_parser(
+        "check", help="Quick read on one repo (owner/name or URL) or one arXiv paper (id)"
+    )
     p.add_argument("target")
     p.set_defaults(func=cmd_check)
 

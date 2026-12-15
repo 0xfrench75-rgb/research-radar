@@ -1,6 +1,6 @@
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from radar import digest, links
@@ -12,7 +12,7 @@ from radar.sources import arxiv, x
 from radar.sources.github import GitHub, RepoSnapshot
 from radar.store import Store
 
-NOW = datetime(2026, 12, 15, 12, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 15, 12, 0, tzinfo=UTC)
 
 
 class LinksTest(unittest.TestCase):
@@ -24,7 +24,10 @@ class LinksTest(unittest.TestCase):
         self.assertEqual(links.github_repos("https://github.com/orgs/foo"), [])
 
     def test_arxiv_ids(self):
-        self.assertEqual(links.arxiv_ids("arXiv:2612.00001v2 and https://arxiv.org/abs/2401.12345"), ["2612.00001", "2401.12345"])
+        self.assertEqual(
+            links.arxiv_ids("arXiv:2612.00001v2 and https://arxiv.org/abs/2401.12345"),
+            ["2612.00001", "2401.12345"],
+        )
 
     def test_parse_target(self):
         self.assertEqual(links.parse_target("2612.00001v3"), ("arxiv", "2612.00001"))
@@ -63,7 +66,12 @@ class ClaimCheckTest(unittest.TestCase):
         self.assertEqual(assess(snap, now=NOW).score, 0)
 
     def test_archived_and_complaints_lower_score(self):
-        base = dict(repo="a/b", url="u", top_level=["train.py", "requirements.txt"], readme="```bash\npython train.py\n```")
+        base = dict(
+            repo="a/b",
+            url="u",
+            top_level=["train.py", "requirements.txt"],
+            readme="```bash\npython train.py\n```",
+        )
         good = assess(RepoSnapshot(**base), now=NOW).score
         worse = assess(RepoSnapshot(**base, archived=True, repro_issue_count=5), now=NOW).score
         self.assertLess(worse, good)
@@ -83,6 +91,8 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("repo:example-lab/eval-harness", sections)
         self.assertTrue(any(k.startswith("release:") for k in sections))
         self.assertTrue(any(k.startswith("lead:") for k in sections))
+        # The X post about 2612.00002 is folded into that paper, not a second alert.
+        self.assertNotIn("lead:2612.00002,example-lab/coming-soon-planner", sections)
         text = digest.render(result)
         self.assertIn("Code released", text)
         self.assertIn("Looks runnable", text)

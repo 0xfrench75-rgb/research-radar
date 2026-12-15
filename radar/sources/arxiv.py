@@ -11,6 +11,13 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from datetime import datetime
+from typing import TYPE_CHECKING
+
+from radar.links import normalize_arxiv_id
+
+if TYPE_CHECKING:
+    from radar.config import Watchlist
+    from radar.http import Client
 
 API = "https://export.arxiv.org/api/query"
 NS = {"a": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom"}
@@ -45,16 +52,17 @@ def parse_feed(xml_text: str) -> list[Paper]:
         raw_id = _clean(entry.findtext("a:id", default="", namespaces=NS))
         if not raw_id:
             continue
-        arxiv_id = raw_id.rsplit("/abs/", 1)[-1]
-        if "v" in arxiv_id.split(".")[-1]:
-            arxiv_id = arxiv_id.rsplit("v", 1)[0]
+        arxiv_id = normalize_arxiv_id(raw_id.rsplit("/abs/", 1)[-1])
         primary = entry.find("arxiv:primary_category", NS)
         papers.append(
             Paper(
                 arxiv_id=arxiv_id,
                 title=_clean(entry.findtext("a:title", default="", namespaces=NS)),
                 summary=_clean(entry.findtext("a:summary", default="", namespaces=NS)),
-                authors=[_clean(a.findtext("a:name", default="", namespaces=NS)) for a in entry.findall("a:author", NS)],
+                authors=[
+                    _clean(a.findtext("a:name", default="", namespaces=NS))
+                    for a in entry.findall("a:author", NS)
+                ],
                 published=datetime.fromisoformat(entry.findtext("a:published", namespaces=NS)),
                 updated=datetime.fromisoformat(entry.findtext("a:updated", namespaces=NS)),
                 comment=_clean(entry.findtext("arxiv:comment", default="", namespaces=NS)),
@@ -87,7 +95,13 @@ def id_url(arxiv_id: str) -> str:
     return f"{API}?{urllib.parse.urlencode({'id_list': arxiv_id})}"
 
 
-def fetch_recent(client, watchlist, since: datetime, pause: float = 3.0, warnings: list | None = None) -> list[Paper]:
+def fetch_recent(
+    client: Client,
+    watchlist: Watchlist,
+    since: datetime,
+    pause: float = 3.0,
+    warnings: list[str] | None = None,
+) -> list[Paper]:
     """One query per watch item; keep papers first published since `since`."""
     items = (
         [("author", a) for a in watchlist.arxiv_authors]
@@ -99,7 +113,9 @@ def fetch_recent(client, watchlist, since: datetime, pause: float = 3.0, warning
         if i and pause:
             time.sleep(pause)
         try:
-            papers = parse_feed(client.get_text(query_url(build_query(kind, value), watchlist.max_results)))
+            papers = parse_feed(
+                client.get_text(query_url(build_query(kind, value), watchlist.max_results))
+            )
         except Exception as err:  # keep going on one bad query
             if warnings is not None:
                 warnings.append(f"arXiv {kind} '{value}': {err}")
@@ -112,6 +128,6 @@ def fetch_recent(client, watchlist, since: datetime, pause: float = 3.0, warning
     return sorted(by_id.values(), key=lambda p: p.published, reverse=True)
 
 
-def fetch_one(client, arxiv_id: str) -> Paper | None:
+def fetch_one(client: Client, arxiv_id: str) -> Paper | None:
     papers = parse_feed(client.get_text(id_url(arxiv_id)))
     return papers[0] if papers else None
