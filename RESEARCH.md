@@ -31,6 +31,17 @@ Desk research done on December 15, 2026, to shape the prototype and the plan. No
 
 **What this means for the product:** running a paper's code and checking its headline numbers (idea 2 in the original list) is technically within reach. The radar's quick read is the cheap first step, and its alerts are the queue for a deeper check. Real-world repos are messier than benchmark tasks, so cost and failure rates are the open question.
 
+## 3b. What makes a code release usable (basis for the read)
+
+- **The ML Code Completeness Checklist** asks for five things: dependencies, training code, evaluation code, pretrained models, and results with a way to reproduce them. In its NeurIPS 2019 sample, only 9% of repos ticked all five, and median stars rose with each item ticked. ([Stojnic, 2020](https://medium.com/paperswithcode/ml-code-completeness-checklist-e9127b168501)) The read's install, run-command, weights and evaluation signals follow this list.
+- **Engineering habits are rare.** About a quarter of ML conference repos (2018 to 2025) have a test folder, and under half of ICML 2024 repos have a requirements or environment file. ([Wolter et al., arXiv:2502.00902](https://arxiv.org/abs/2502.00902)) The read now shows a tests folder or CI as a good sign, without scoring it yet.
+- **Unpinned dependencies break reproduction.** CORE-Bench found them a common reason agents fail to reproduce papers. ([Siegel et al., arXiv:2409.11363](https://arxiv.org/abs/2409.11363))
+- **Stars can be bought.** About 6 million suspected fake GitHub stars were found from 2019 to 2024, with AI repos a notable share. ([He et al., arXiv:2412.13459](https://arxiv.org/abs/2412.13459)) So the read shows stars but never scores them.
+- **Reproduction by agents is still hard.** PaperBench's best agent scored about 21 to 24% on 20 ICML 2024 papers, below a human baseline. ([Starace et al., arXiv:2504.01848](https://arxiv.org/abs/2504.01848)) That's why actually running code stays in PLAN.md's "Later".
+- **Watch alphaXiv.** It has said it plans to run paper code in containers and rank by how easy it is to implement (reported January 2026). If it ships, the radar's read is less distinctive, and its "alerts on people you follow" angle matters more. Hugging Face also relaunched Papers with Code at paperswithcode.co in May 2026, with leaderboards rather than alerts.
+
+These notes come from a parallel research pass; its full write-up, with 18 sources, is on the `research-round-1` branch as `docs/RESEARCH.md`.
+
 ## 4. Similar products
 
 | Product | What it does | Price | Overlap with the radar |

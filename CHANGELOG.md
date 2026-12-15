@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- arXiv links from Hugging Face and alphaXiv pages, old-style ids and versions now count as one paper; repo links are matched without regard to case.
+- The read shows a tests folder or CI as a good sign (not scored yet) and notes why stars are never scored.
+- RESEARCH.md: evidence behind the read (code completeness checklist, engineering habits, fake stars, agent reproduction rates).
+
 ## 0.2.0 (2026-12-15)
 
 - Hugging Face Papers as a code source: uses the GitHub link authors attach to their paper before falling back to GitHub search, and counts Hugging Face models that cite the paper as a sign weights were released.

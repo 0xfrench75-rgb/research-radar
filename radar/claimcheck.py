@@ -93,6 +93,10 @@ def assess(snap: RepoSnapshot, now: datetime | None = None, arxiv_id: str | None
     if EVAL.search(readme):
         score += 1
         signals.append(Signal("README covers evaluation or results", True))
+    checks = [n for n in names if n in {"tests", "test"}] + ([".github (CI)"] if ".github" in names else [])
+    if checks:
+        # Not scored yet: a sign of care that reproductions often lack (Wolter et al., 2025).
+        signals.append(Signal(f"Has tests or CI: {', '.join(checks)}", True))
     if snap.license:
         score += 1
         signals.append(Signal(f"License: {snap.license}", True))
@@ -107,6 +111,7 @@ def assess(snap: RepoSnapshot, now: datetime | None = None, arxiv_id: str | None
         else:
             signals.append(Signal("README doesn't mention this paper", False))
     if snap.stars:
+        # Shown, never scored: stars can be bought (He et al., ICSE 2026).
         signals.append(Signal(f"{snap.stars:,} stars", None))
     if snap.archived:
         score -= 2

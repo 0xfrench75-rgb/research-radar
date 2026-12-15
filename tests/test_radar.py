@@ -31,6 +31,9 @@ class LinksTest(unittest.TestCase):
 
     def test_parse_target(self):
         self.assertEqual(links.parse_target("2612.00001v3"), ("arxiv", "2612.00001"))
+        self.assertEqual(links.arxiv_ids("https://huggingface.co/papers/2612.00001 and alphaxiv.org/abs/2612.00001v2"),
+                         ["2612.00001"])
+        self.assertEqual(links.github_repos("github.com/A/B and github.com/a/b.git"), ["A/B"])
         self.assertEqual(links.parse_target("https://github.com/a/b"), ("repo", "a/b"))
         self.assertEqual(links.parse_target("a/b"), ("repo", "a/b"))
         with self.assertRaises(ValueError):
